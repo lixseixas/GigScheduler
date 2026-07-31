@@ -66,18 +66,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "ProEventos-App:build"
+            "buildTarget": "ProEventos-App:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "ProEventos-App:build:production"
+              "buildTarget": "ProEventos-App:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "ProEventos-App:build"
+            "buildTarget": "ProEventos-App:build"
           }
         },
         "test": {
@@ -127,7 +127,6 @@
       }
     }
   },
-  "defaultProject": "ProEventos-App",
   "cli": {
     "analytics": false
   }

@@ -485,3 +485,4 @@ Thumbs.db
 *.db
 *.db-shm
 *.db-wal
+/Front/ProEventos-App/.angular/cache/17.3.17

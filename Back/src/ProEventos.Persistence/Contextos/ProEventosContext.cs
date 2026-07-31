@@ -41,15 +41,27 @@ namespace ProEventos.Persistence.Contextos
             modelBuilder.Entity<PalestranteEvento>()
                 .HasKey(PE => new {PE.EventoId, PE.PalestranteId});
 
+            modelBuilder.Entity<PalestranteEvento>()
+                .HasOne(PE => PE.Evento)
+                .WithMany(e => e.PalestrantesEventos)
+                .HasForeignKey(PE => PE.EventoId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            modelBuilder.Entity<PalestranteEvento>()
+                .HasOne(PE => PE.Palestrante)
+                .WithMany(p => p.PalestrantesEventos)
+                .HasForeignKey(PE => PE.PalestranteId)
+                .OnDelete(DeleteBehavior.Restrict);
+
             modelBuilder.Entity<Evento>()
                 .HasMany(e => e.RedesSociais)
                 .WithOne(rs => rs.Evento)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
 
             modelBuilder.Entity<Palestrante>()
                 .HasMany(e => e.RedesSociais)
                 .WithOne(rs => rs.Palestrante)
-                .OnDelete(DeleteBehavior.Cascade);
+                .OnDelete(DeleteBehavior.Restrict);
         }
     }
 }
